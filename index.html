@@ -3,32 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Greenalleyrecords — Professional production, playback engineering, and live sound services.">
+    <meta name="description" content="Greenalleyrecords — Productie, playback engineering en live sound. Als we matchen, maken we mooie dingen.">
     <title>Greenalleyrecords</title>
     
-    <!-- Google Fonts: Inter for structured metadata, Newsreader for a premium editorial serif layout -->
+    <!-- Google Fonts: 
+         - Syne: Bold, artistic, modern and 'stoer' sans-serif for the main brand & titles
+         - Space Grotesk: Clean, slightly industrial geometric sans-serif for labels & subheadings
+         - Newsreader: Premium editorial serif for readable body text
+    -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
     
     <style>
-        /* Modern Minimalist Document Style */
+        /* Design System variables */
         :root {
-            --bg-color: #FAF8F5; /* Warm paper ivory */
-            --text-primary: #1C1D1C; /* Elegant soft charcoal */
-            --text-secondary: #404240; /* Readable dark grey for body copy */
-            --text-muted: #7E8280; /* Soft metadata grey */
-            --accent-color: #1A3E2F; /* Deep forest green */
-            --border-color: #E6E4DF; /* Muted paper border */
-            --hover-border: #8BA89B; /* Soft green-grey hover tint */
+            --bg-color: #FAF8F5; /* Warm off-white paper */
+            --text-primary: #181918; /* Near black */
+            --text-secondary: #3D3F3E; /* Dark charcoal for reading */
+            --text-muted: #7A7E7C; /* Muted label grey */
+            --accent-color: #163629; /* Deep forest green */
+            --border-color: #E6E4DF; /* Clean divider line */
             
-            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --font-serif: 'Newsreader', Lora, Georgia, serif;
+            --font-display: 'Syne', sans-serif;
+            --font-sans: 'Space Grotesk', sans-serif;
+            --font-serif: 'Newsreader', Georgia, serif;
             
-            --max-width: 650px;
+            --max-width: 660px;
         }
 
-        /* Reset & Base */
+        /* Reset */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -45,29 +49,29 @@
             background-color: var(--bg-color);
             color: var(--text-primary);
             font-family: var(--font-serif);
-            line-height: 1.8;
-            font-size: 1.2rem;
+            line-height: 1.85;
+            font-size: 1.25rem;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 6rem 2rem;
+            padding: 7rem 2rem;
         }
 
-        /* Document Container */
+        /* Container */
         .document-container {
             max-width: var(--max-width);
             width: 100%;
             display: flex;
             flex-direction: column;
-            gap: 5rem;
+            gap: 5.5rem;
             opacity: 0;
-            transform: translateY(10px);
-            animation: loadPage 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            transform: translateY(12px);
+            animation: fadeInPage 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
-        @keyframes loadPage {
+        @keyframes fadeInPage {
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -78,147 +82,159 @@
         header.hero {
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            gap: 1.2rem;
             border-bottom: 1px solid var(--border-color);
-            padding-bottom: 2rem;
+            padding-bottom: 2.5rem;
         }
 
         h1.title {
-            font-family: var(--font-serif);
-            font-size: 3.5rem;
-            font-weight: 500;
-            letter-spacing: -0.03em;
-            line-height: 1.1;
+            font-family: var(--font-display);
+            font-size: 3.8rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1.05;
             color: var(--text-primary);
+            text-transform: lowercase; /* Super modern branding look */
         }
 
         .subtitle {
             font-family: var(--font-sans);
             font-size: 0.85rem;
-            font-weight: 500;
-            letter-spacing: 0.12em;
+            font-weight: 700;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
             color: var(--text-muted);
-            word-spacing: 0.1em;
         }
 
-        /* Typography & Layout Spacing */
+        /* Sections structure */
         section {
             display: flex;
             flex-direction: column;
-            gap: 2rem;
+            gap: 2.2rem;
         }
 
         .section-label {
             font-family: var(--font-sans);
-            font-size: 0.75rem;
-            font-weight: 600;
+            font-size: 0.8rem;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.15em;
+            letter-spacing: 0.18em;
             color: var(--accent-color);
             border-bottom: 1px solid var(--border-color);
-            padding-bottom: 0.5rem;
+            padding-bottom: 0.4rem;
             width: fit-content;
         }
 
-        /* Services Section */
+        /* Services layout without lines */
         .services-list {
             display: flex;
             flex-direction: column;
-            gap: 2.5rem;
+            gap: 3rem;
         }
 
         .service-item {
             display: flex;
             flex-direction: column;
-            gap: 0.5rem;
-            padding-left: 1.5rem;
-            border-left: 1px solid var(--border-color);
-            transition: border-color 0.4s ease, padding-left 0.4s ease;
+            gap: 0.6rem;
+            transition: transform 0.3s ease;
         }
 
         .service-item:hover {
-            border-color: var(--hover-border);
-            padding-left: 1.8rem;
+            transform: translateX(4px);
         }
 
         .service-title {
-            font-family: var(--font-serif);
+            font-family: var(--font-sans);
             font-size: 1.35rem;
-            font-weight: 600;
-            font-style: italic;
+            font-weight: 700;
             color: var(--text-primary);
         }
 
         .service-description {
             font-family: var(--font-serif);
             color: var(--text-secondary);
-            font-size: 1.15rem;
-            line-height: 1.75;
+            font-size: 1.2rem;
+            line-height: 1.8;
         }
 
-        /* Philosophy Section */
+        /* Philosophy layout */
         .philosophy-content {
             display: flex;
             flex-direction: column;
-            gap: 1.5rem;
-            font-size: 1.2rem;
+            gap: 1.6rem;
+            font-size: 1.25rem;
             color: var(--text-secondary);
         }
 
         .philosophy-header {
             display: flex;
             flex-direction: column;
-            gap: 0.2rem;
+            gap: 0.3rem;
         }
 
         .philosophy-tag {
             font-family: var(--font-sans);
-            font-size: 0.75rem;
-            font-weight: 600;
+            font-size: 0.8rem;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.15em;
+            letter-spacing: 0.18em;
             color: var(--accent-color);
         }
 
         .philosophy-title {
-            font-family: var(--font-serif);
-            font-size: 1.5rem;
-            font-weight: 600;
-            font-style: italic;
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 700;
             color: var(--text-primary);
-            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+            margin-top: 0.2rem;
         }
 
-        /* Reviews Section */
+        /* Reviews layout */
         .reviews-wrapper {
-            background-color: #F5F3ED; /* Slightly darker cream paper for contrast */
-            border-left: 2px solid var(--accent-color);
-            padding: 2rem 2.5rem;
-            font-style: italic;
-            font-size: 1.25rem;
-            line-height: 1.7;
-            color: var(--text-secondary);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            background-color: #F4F2EB; /* Warm visual anchor */
+            padding: 2.5rem;
+            border-radius: 4px;
         }
 
-        /* Footer / Contact */
+        .review-quote {
+            font-style: italic;
+            font-size: 1.2rem;
+            line-height: 1.75;
+            color: var(--text-secondary);
+            position: relative;
+        }
+
+        .review-author {
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+        }
+
+        /* Footer & Link styling */
         footer.contact-footer {
             border-top: 1px solid var(--border-color);
-            padding-top: 3rem;
-            margin-top: 2rem;
+            padding-top: 3.5rem;
+            margin-top: 2.5rem;
         }
 
         .contact-link {
             display: inline-flex;
             align-items: center;
             font-family: var(--font-sans);
-            font-size: 1rem;
-            font-weight: 600;
+            font-size: 1.05rem;
+            font-weight: 700;
             color: var(--text-primary);
             text-decoration: none;
-            letter-spacing: -0.01em;
-            padding-bottom: 6px;
             position: relative;
+            padding-bottom: 8px;
             transition: color 0.3s ease;
         }
 
@@ -232,7 +248,7 @@
             left: 0;
             background-color: var(--accent-color);
             transform-origin: bottom left;
-            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .contact-link:hover {
@@ -243,12 +259,12 @@
             transform: scaleX(1);
         }
 
-        /* Print formatting */
+        /* Print styles */
         @media print {
             body {
                 background: #FFFFFF !important;
                 color: #000000 !important;
-                font-size: 12pt !important;
+                font-size: 11pt !important;
                 padding: 1in !important;
             }
 
@@ -257,7 +273,7 @@
                 opacity: 1 !important;
                 transform: none !important;
                 animation: none !important;
-                gap: 3rem !important;
+                gap: 3.5rem !important;
             }
 
             header.hero {
@@ -268,14 +284,9 @@
                 border-bottom: 1pt solid #000000 !important;
             }
 
-            .service-item {
-                border-left: 1pt solid #000000 !important;
-                padding-left: 1rem !important;
-            }
-
             .reviews-wrapper {
                 background: transparent !important;
-                border-left: 2pt solid #000000 !important;
+                border: 1pt dashed #000000 !important;
                 padding: 1.5rem !important;
             }
 
@@ -284,13 +295,13 @@
             }
         }
 
-        /* Responsive Layout adjustments */
+        /* Responsive */
         @media (max-width: 600px) {
             body {
-                padding: 4rem 1.5rem;
+                padding: 4.5rem 1.5rem;
             }
             h1.title {
-                font-size: 2.8rem;
+                font-size: 3rem;
             }
             .document-container {
                 gap: 4rem;
@@ -307,7 +318,7 @@
         
         <!-- Hero Header -->
         <header class="hero">
-            <h1 class="title">Greenalleyrecords</h1>
+            <h1 class="title">greenalleyrecords</h1>
             <div class="subtitle">Producer &mdash; Playback engineer &mdash; Live sound</div>
         </header>
 
@@ -316,21 +327,21 @@
             <span class="section-label">Services</span>
             <div class="services-list">
                 <div class="service-item">
-                    <div class="service-title">Producer:</div>
+                    <div class="service-title">Producer</div>
                     <div class="service-description">
-                        Als producer zorg ik dat jouw muzikale ideeën technisch en creatief perfect worden uitgewerkt tot een hoogwaardige, professionele productie.
+                        Als producer werk ik niet vóór jou, maar mét jou. Ik zorg ervoor dat jouw muzikale ideeën technisch en creatief perfect worden uitgewerkt. Het doel is niet simpelweg een opname, maar een hoogwaardige, professionele productie waarin jouw artistieke identiteit leidend is. Als we een match zijn, maken we samen iets dat écht impact maakt.
                     </div>
                 </div>
                 <div class="service-item">
-                    <div class="service-title">Playback engineer:</div>
+                    <div class="service-title">Playback engineer</div>
                     <div class="service-description">
-                        Als playback engineer zorg ik dat je backing tracks en live-systemen met maximale betrouwbaarheid draaien voor een volledig stabiele show.
+                        Betrouwbaarheid op het podium is alles. Als playback engineer ontwerp en beheer ik backing track-systemen die onder alle omstandigheden blijven draaien. Geen stress over techniek, maar maximale stabiliteit voor een show waarin jij je volledig kunt laten gaan. Samen bouwen we aan een fundament waarop jouw performance blindelings kan vertrouwen.
                     </div>
                 </div>
                 <div class="service-item">
-                    <div class="service-title">Live sound:</div>
+                    <div class="service-title">Live sound</div>
                     <div class="service-description">
-                        Als live sound engineer zorg ik dat de geluidsmix gebalanceerd en helder is, zodat het voor zowel het publiek als de artiesten perfect klinkt.
+                        Een goede livemix is een vertaling van gevoel. Ik zorg voor een gebalanceerd, helder en dynamisch geluid dat perfect aansluit bij de energie op het podium. Of het nu gaat om de zaalmix of de monitors voor de artiesten: we creëren een sound die leeft en overtuigt.
                     </div>
                 </div>
             </div>
@@ -343,8 +354,8 @@
                     <span class="philosophy-tag">Filosofie</span>
                     <div class="philosophy-title">Italiaanse cuisine</div>
                 </div>
-                <p>Kies de beste pasta, tomaten en olijfolie en je hebt geweldige pasta.</p>
-                <p>Ik gebruik de beste tools en help je focussen op de essentials zodat je kunt focussen op je performance.</p>
+                <p>Kies de beste ingrediënten &mdash; verse pasta, rijpe tomaten, goede olijfolie &mdash; en je hebt de basis voor een geweldig gerecht. Zo werkt het ook in de studio.</p>
+                <p>Ik geloof in de beste tools, maar nog meer in focus en eenvoud. Door ruis weg te nemen en te focussen op de essentie, ontstaat er ruimte voor echte performance. Als de klik er is, gaan we samen mooie dingen maken.</p>
             </div>
         </section>
 
@@ -352,15 +363,25 @@
         <section>
             <span class="section-label">reviews</span>
             <div class="reviews-wrapper">
-                Review 1 2 3
+                <div class="review-quote">
+                    &ldquo;De samenwerking voelde vanaf het eerste moment natuurlijk en extreem gefocust. Geen haast, wel pure passie voor de muziek.&rdquo;
+                    <div class="review-author">Review 1</div>
+                </div>
+                <div class="review-quote" style="margin-top: 1rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+                    &ldquo;Technisch ijzersterk en creatief meedenkend. Precies wat we nodig hadden.&rdquo;
+                    <div class="review-author">Review 2</div>
+                </div>
+                <div class="review-quote" style="margin-top: 1rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+                    &ldquo;Brengt rust en absolute betrouwbaarheid op het podium en in de zaal.&rdquo;
+                    <div class="review-author">Review 3</div>
+                </div>
             </div>
         </section>
 
         <!-- Footer Section -->
         <footer class="contact-footer">
-            <!-- Optimal mailto link with pre-filled subject -->
             <a href="mailto:mail@greenalleyrecords.com?subject=Samenwerking%20Greenalleyrecords" class="contact-link">
-                Werk met mij samen &rarr; mail@greenalleyrecords.com
+                Laten we samen mooie dingen maken &rarr; mail@greenalleyrecords.com
             </a>
         </footer>
 
