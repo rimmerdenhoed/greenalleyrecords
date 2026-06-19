@@ -3,43 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Greenalleyrecords - Producer, Playback engineer, and Live sound services.">
+    <meta name="description" content="Greenalleyrecords — Professional production, playback engineering, and live sound services.">
     <title>Greenalleyrecords</title>
     
-    <!-- Google Fonts: Inter for UI/labels, Lora for high-end editorial document text -->
+    <!-- Google Fonts: Inter for structured metadata, Newsreader for a premium editorial serif layout -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
     
     <style>
-        /* CSS Custom Properties for Themes */
+        /* Modern Minimalist Document Style */
         :root {
-            --bg-color: #FAF9F5;
-            --text-color: #1C1E1D;
-            --text-muted: #5E625F;
-            --accent-color: #2E5A44;
-            --border-color: #E2E1DC;
-            --toggle-bg: #EAE9E4;
-            --hover-bg: #F4F3ED;
+            --bg-color: #FAF8F5; /* Warm paper ivory */
+            --text-primary: #1C1D1C; /* Elegant soft charcoal */
+            --text-secondary: #404240; /* Readable dark grey for body copy */
+            --text-muted: #7E8280; /* Soft metadata grey */
+            --accent-color: #1A3E2F; /* Deep forest green */
+            --border-color: #E6E4DF; /* Muted paper border */
+            --hover-border: #8BA89B; /* Soft green-grey hover tint */
             
-            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            --font-serif: 'Lora', Georgia, Cambria, "Times New Roman", Times, serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-serif: 'Newsreader', Lora, Georgia, serif;
             
-            --transition-speed: 0.3s;
+            --max-width: 650px;
         }
 
-        /* Dark Mode variables */
-        body.dark-theme {
-            --bg-color: #0F1311;
-            --text-color: #E3E5E3;
-            --text-muted: #959C97;
-            --accent-color: #4E9F75;
-            --border-color: #242A27;
-            --toggle-bg: #1A211D;
-            --hover-bg: #151B18;
-        }
-
-        /* Base Styles */
+        /* Reset & Base */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -47,212 +36,192 @@
         }
 
         html {
-            scroll-behavior: smooth;
-        }
-
-        body {
             background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: var(--font-serif);
-            line-height: 1.7;
-            font-size: 1.1rem;
-            transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 2rem 1.5rem;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
         }
 
-        /* Layout Container */
-        .document-container {
-            max-width: 680px;
-            width: 100%;
-            margin: 0 auto;
-            position: relative;
-            opacity: 0;
-            transform: translateY(15px);
-            animation: fadeInDocument 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-serif);
+            line-height: 1.8;
+            font-size: 1.2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 2rem;
         }
 
-        @keyframes fadeInDocument {
+        /* Document Container */
+        .document-container {
+            max-width: var(--max-width);
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 5rem;
+            opacity: 0;
+            transform: translateY(10px);
+            animation: loadPage 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes loadPage {
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
 
-        /* Header / Theme Switcher */
-        .document-actions {
-            display: flex;
-            justify-content: flex-end;
-            margin-bottom: 3.5rem;
-        }
-
-        .theme-toggle {
-            background-color: var(--toggle-bg);
-            border: 1px solid var(--border-color);
-            color: var(--text-color);
-            cursor: pointer;
-            padding: 0.5rem 0.8rem;
-            border-radius: 4px;
-            font-family: var(--font-sans);
-            font-size: 0.8rem;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: background-color var(--transition-speed) ease, border-color var(--transition-speed) ease, transform 0.2s ease;
-        }
-
-        .theme-toggle:hover {
-            background-color: var(--hover-bg);
-            transform: translateY(-1px);
-        }
-
-        .theme-toggle:active {
-            transform: translateY(0);
-        }
-
-        /* Hero Section */
+        /* Hero / Header */
         header.hero {
-            margin-bottom: 4rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 2rem;
         }
 
         h1.title {
-            font-family: var(--font-sans);
-            font-size: 2.8rem;
-            font-weight: 700;
+            font-family: var(--font-serif);
+            font-size: 3.5rem;
+            font-weight: 500;
             letter-spacing: -0.03em;
-            line-height: 1.15;
-            margin-bottom: 0.5rem;
-            color: var(--text-color);
+            line-height: 1.1;
+            color: var(--text-primary);
         }
 
         .subtitle {
             font-family: var(--font-sans);
-            font-size: 0.95rem;
+            font-size: 0.85rem;
             font-weight: 500;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
             color: var(--text-muted);
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 1.5rem;
+            word-spacing: 0.1em;
         }
 
         /* Typography & Layout Spacing */
         section {
-            margin-bottom: 3.5rem;
-        }
-
-        .section-label {
-            font-family: var(--font-sans);
-            font-size: 0.85rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--accent-color);
-            margin-bottom: 1.8rem;
-            display: block;
-        }
-
-        /* Services Styling */
-        .services-list {
             display: flex;
             flex-direction: column;
             gap: 2rem;
         }
 
+        .section-label {
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            width: fit-content;
+        }
+
+        /* Services Section */
+        .services-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
         .service-item {
-            border-left: 2px solid transparent;
-            padding-left: 1rem;
-            margin-left: -1rem;
-            transition: border-color 0.3s ease, padding-left 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            padding-left: 1.5rem;
+            border-left: 1px solid var(--border-color);
+            transition: border-color 0.4s ease, padding-left 0.4s ease;
         }
 
         .service-item:hover {
-            border-color: var(--accent-color);
-            padding-left: 1.25rem;
+            border-color: var(--hover-border);
+            padding-left: 1.8rem;
         }
 
         .service-title {
-            font-family: var(--font-sans);
-            font-size: 1.1rem;
-            font-weight: 700;
-            margin-bottom: 0.4rem;
-            color: var(--text-color);
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            font-weight: 600;
+            font-style: italic;
+            color: var(--text-primary);
         }
 
         .service-description {
-            color: var(--text-color);
-            font-size: 1.05rem;
+            font-family: var(--font-serif);
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            line-height: 1.75;
         }
 
-        /* Philosophy Styling */
+        /* Philosophy Section */
         .philosophy-content {
             display: flex;
             flex-direction: column;
             gap: 1.5rem;
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+        }
+
+        .philosophy-header {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .philosophy-tag {
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent-color);
         }
 
         .philosophy-title {
-            font-family: var(--font-sans);
-            font-size: 1.1rem;
-            font-weight: 700;
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: 600;
+            font-style: italic;
+            color: var(--text-primary);
             margin-bottom: 0.5rem;
         }
 
-        /* Reviews Styling */
-        .reviews-content {
+        /* Reviews Section */
+        .reviews-wrapper {
+            background-color: #F5F3ED; /* Slightly darker cream paper for contrast */
+            border-left: 2px solid var(--accent-color);
+            padding: 2rem 2.5rem;
             font-style: italic;
-            color: var(--text-color);
-            padding: 1.5rem;
-            background-color: var(--hover-bg);
-            border: 1px dashed var(--border-color);
-            border-radius: 4px;
-            font-size: 1.05rem;
-            position: relative;
+            font-size: 1.25rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
         }
 
-        /* Footer Styling */
+        /* Footer / Contact */
         footer.contact-footer {
-            margin-top: 5rem;
             border-top: 1px solid var(--border-color);
-            padding-top: 2rem;
-            padding-bottom: 3rem;
+            padding-top: 3rem;
+            margin-top: 2rem;
         }
 
         .contact-link {
             display: inline-flex;
             align-items: center;
             font-family: var(--font-sans);
-            font-weight: 700;
-            font-size: 1.1rem;
-            color: var(--text-color);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
             text-decoration: none;
+            letter-spacing: -0.01em;
+            padding-bottom: 6px;
             position: relative;
-            padding-bottom: 4px;
-            transition: color 0.2s ease;
+            transition: color 0.3s ease;
         }
 
-        .contact-link span.arrow {
-            display: inline-block;
-            margin: 0 0.5rem;
-            transition: transform 0.2s ease;
-        }
-
-        .contact-link:hover {
-            color: var(--accent-color);
-        }
-
-        .contact-link:hover span.arrow {
-            transform: translateX(4px);
-        }
-
-        /* Underline animation */
         .contact-link::after {
             content: '';
             position: absolute;
@@ -261,27 +230,26 @@
             height: 2px;
             bottom: 0;
             left: 0;
-            background-color: currentColor;
+            background-color: var(--accent-color);
             transform-origin: bottom left;
-            transition: transform 0.25s ease-out;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .contact-link:hover {
+            color: var(--accent-color);
         }
 
         .contact-link:hover::after {
             transform: scaleX(1);
-            background-color: var(--accent-color);
         }
 
-        /* Print styles */
+        /* Print formatting */
         @media print {
             body {
-                background-color: #FFFFFF !important;
+                background: #FFFFFF !important;
                 color: #000000 !important;
-                font-size: 11pt !important;
+                font-size: 12pt !important;
                 padding: 1in !important;
-            }
-
-            .theme-toggle, .no-print {
-                display: none !important;
             }
 
             .document-container {
@@ -289,32 +257,46 @@
                 opacity: 1 !important;
                 transform: none !important;
                 animation: none !important;
+                gap: 3rem !important;
             }
 
-            .subtitle {
+            header.hero {
                 border-bottom: 1.5pt solid #000000 !important;
+            }
+
+            .section-label {
+                border-bottom: 1pt solid #000000 !important;
+            }
+
+            .service-item {
+                border-left: 1pt solid #000000 !important;
+                padding-left: 1rem !important;
+            }
+
+            .reviews-wrapper {
+                background: transparent !important;
+                border-left: 2pt solid #000000 !important;
+                padding: 1.5rem !important;
             }
 
             footer.contact-footer {
                 border-top: 1.5pt solid #000000 !important;
             }
-
-            .reviews-content {
-                background-color: transparent !important;
-                border: 1pt dashed #000000 !important;
-            }
         }
 
-        /* Responsive adjustments */
-        @media (max-width: 480px) {
-            h1.title {
-                font-size: 2.2rem;
-            }
+        /* Responsive Layout adjustments */
+        @media (max-width: 600px) {
             body {
-                padding: 1.5rem 1rem;
+                padding: 4rem 1.5rem;
             }
-            .document-actions {
-                margin-bottom: 2.5rem;
+            h1.title {
+                font-size: 2.8rem;
+            }
+            .document-container {
+                gap: 4rem;
+            }
+            .reviews-wrapper {
+                padding: 1.5rem;
             }
         }
     </style>
@@ -323,26 +305,15 @@
 
     <div class="document-container">
         
-        <!-- Document Utilities (Theme Toggle) -->
-        <div class="document-actions no-print">
-            <button class="theme-toggle" id="theme-toggle" aria-label="Schakel donkere modus in/uit">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="4"></circle>
-                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-                </svg>
-                <span id="theme-text">Donkere modus</span>
-            </button>
-        </div>
-
-        <!-- Hero Section -->
+        <!-- Hero Header -->
         <header class="hero">
             <h1 class="title">Greenalleyrecords</h1>
-            <div class="subtitle">Producer - Playback engineer - Live sound</div>
+            <div class="subtitle">Producer &mdash; Playback engineer &mdash; Live sound</div>
         </header>
 
         <!-- Section 1: Services -->
         <section>
-            <span class="section-label">Services:</span>
+            <span class="section-label">Services</span>
             <div class="services-list">
                 <div class="service-item">
                     <div class="service-title">Producer:</div>
@@ -368,7 +339,10 @@
         <!-- Section 2: Filosofie -->
         <section>
             <div class="philosophy-content">
-                <div class="philosophy-title">Filosofie: Italiaanse cuisine</div>
+                <div class="philosophy-header">
+                    <span class="philosophy-tag">Filosofie</span>
+                    <div class="philosophy-title">Italiaanse cuisine</div>
+                </div>
                 <p>Kies de beste pasta, tomaten en olijfolie en je hebt geweldige pasta.</p>
                 <p>Ik gebruik de beste tools en help je focussen op de essentials zodat je kunt focussen op je performance.</p>
             </div>
@@ -376,61 +350,21 @@
 
         <!-- Section 3: Reviews -->
         <section>
-            <span class="section-label">reviews:</span>
-            <div class="reviews-content">
+            <span class="section-label">reviews</span>
+            <div class="reviews-wrapper">
                 Review 1 2 3
             </div>
         </section>
 
         <!-- Footer Section -->
         <footer class="contact-footer">
-            <a href="mailto:mail@greenalleyrecords.com" class="contact-link">
-                work with me <span class="arrow">&gt;</span> mail@greenalleyrecords.com
+            <!-- Optimal mailto link with pre-filled subject -->
+            <a href="mailto:mail@greenalleyrecords.com?subject=Samenwerking%20Greenalleyrecords" class="contact-link">
+                Werk met mij samen &rarr; mail@greenalleyrecords.com
             </a>
         </footer>
 
     </div>
 
-    <!-- Theme Toggle Logic -->
-    <script>
-        const themeToggle = document.getElementById('theme-toggle');
-        const themeText = document.getElementById('theme-text');
-        const sunMoonIcon = themeToggle.querySelector('svg');
-
-        // Check for saved theme preference, otherwise use system preference
-        const savedTheme = localStorage.getItem('theme');
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        
-        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-            document.body.classList.add('dark-theme');
-            updateToggleUI(true);
-        } else {
-            updateToggleUI(false);
-        }
-
-        // Toggle theme on button click
-        themeToggle.addEventListener('click', () => {
-            const isDark = document.body.classList.toggle('dark-theme');
-            localStorage.setItem('theme', isDark ? 'dark' : 'light');
-            updateToggleUI(isDark);
-        });
-
-        function updateToggleUI(isDark) {
-            if (isDark) {
-                themeText.textContent = 'Lichte modus';
-                // Switch icon to sun
-                sunMoonIcon.innerHTML = `
-                    <circle cx="12" cy="12" r="4"></circle>
-                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-                `;
-            } else {
-                themeText.textContent = 'Donkere modus';
-                // Switch icon to moon
-                sunMoonIcon.innerHTML = `
-                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                `;
-            }
-        }
-    </script>
 </body>
 </html>
